@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<title>ADNL Studio — Read-only Observer</title>
+<style>body{background:#0a0a0a;color:#e8e8e8;font-family:system-ui;margin:0}
+header{padding:14px 20px;border-bottom:1px solid #262626;display:flex;justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;padding:16px}
+.card{background:#111;border:1px solid #262626;border-radius:10px;padding:14px}
+h2{font-size:13px;letter-spacing:.12em;color:#9a9a9a;margin:0 0 10px}
+.mono{font-family:ui-monospace,monospace;font-size:12px;color:#bdbdbd;white-space:pre-wrap;word-break:break-all}
+.badge{border:1px solid #3a3a3a;border-radius:20px;padding:1px 8px;font-size:11px}
+table{border-collapse:collapse;font-size:12px}td,th{border:1px solid #262626;padding:2px 7px;text-align:right}
+tr.fail td{color:#e08a8a}
+</style></head><body>
+<header><div><b>ADNL Studio</b> <span class="badge">Phase 1 Read-only Observer</span></div>
+<div class="mono">snapshot_tick=1797584244 · 2026-12-18 08:57:24 · GUI holds no truth · read-only</div></header>
+<div class="grid">
+<section class="card" id="zone-project"><h2>Project</h2><div class="mono">{
+ &quot;project&quot;: &quot;ADNL Studio (开发平台) / ADNL = Artificial Developmental Neural Life System (架构)&quot;,
+ &quot;entities&quot;: 2,
+ &quot;models&quot;: 1,
+ &quot;instances&quot;: 1,
+ &quot;versions&quot;: 2,
+ &quot;results_files&quot;: [
+  &quot;confirmatory_100_104.json&quot;,
+  &quot;confirmatory_105_109.json&quot;,
+  &quot;confirmatory_110_114.json&quot;,
+  &quot;confirmatory_115_119.json&quot;,
+  &quot;confirmatory_summary.json&quot;,
+  &quot;enhance_v2_formal.json&quot;,
+  &quot;formal_v2_cpp.json&quot;,
+  &quot;formal_v2_cpp_seed1.json&quot;,
+  &quot;formal_v2_cpp_seed2.json&quot;,
+  &quot;reach_result.json&quot;,
+  &quot;stabilize_seed0.json&quot;,
+  &quot;stabilize_seed1.json&quot;,
+  &quot;stabilize_seed2.json&quot;
+ ]
+}</div></section>
+<section class="card" id="zone-entity"><h2>Entity</h2><div class="mono">[
+ {
+  &quot;id&quot;: &quot;entity_7aa6106ee150&quot;,
+  &quot;name&quot;: &quot;Alpha&quot;,
+  &quot;lifecycle&quot;: &quot;active&quot;,
+  &quot;origin&quot;: &quot;created&quot;,
+  &quot;model&quot;: &quot;model_cb0479a39155&quot;,
+  &quot;model_version&quot;: 1,
+  &quot;embodied&quot;: true,
+  &quot;body&quot;: {
+   &quot;type&quot;: &quot;two_joint_arm&quot;
+  },
+  &quot;interfaces&quot;: [],
+  &quot;development_stage&quot;: &quot;initial&quot;,
+  &quot;experience&quot;: 0,
+  &quot;history_events&quot;: 2,
+  &quot;transitions&quot;: 0
+ },
+ {
+  &quot;id&quot;: &quot;entity_42643c28d9b6&quot;,
+  &quot;name&quot;: &quot;Beta&quot;,
+  &quot;lifecycle&quot;: &quot;created&quot;,
+  &quot;origin&quot;: &quot;created&quot;,
+  &quot;model&quot;: &quot;model_cb0479a39155&quot;,
+  &quot;model_version&quot;: 1,
+  &quot;embodied&quot;: false,
+  &quot;body&quot;: null,
+  &quot;interfaces&quot;: [
+   &quot;text&quot;
+  ],
+  &quot;development_stage&quot;: &quot;initial&quot;,
+  &quot;experience&quot;: 0,
+  &quot;history_events&quot;: 1,
+  &quot;transitions&quot;: 0
+ }
+]</div></section>
+<section class="card" id="zone-neural"><h2>Neural</h2><div class="mono">[
+ {
+  &quot;name&quot;: &quot;LIF-dev-1&quot;,
+  &quot;architecture&quot;: &quot;snn-lif&quot;,
+  &quot;brain_config&quot;: {
+   &quot;neurons&quot;: 448,
+   &quot;inputs&quot;: 160
+  },
+  &quot;capability&quot;: {},
+  &quot;version&quot;: 1
+ }
+]</div></section>
+<section class="card" id="zone-body"><h2>Body</h2><div class="mono">[
+ {
+  &quot;entity&quot;: &quot;Alpha&quot;,
+  &quot;embodied&quot;: true,
+  &quot;body&quot;: {
+   &quot;type&quot;: &quot;two_joint_arm&quot;
+  },
+  &quot;interfaces&quot;: [],
+  &quot;transitions&quot;: 0
+ },
+ {
+  &quot;entity&quot;: &quot;Beta&quot;,
+  &quot;embodied&quot;: false,
+  &quot;body&quot;: null,
+  &quot;interfaces&quot;: [
+   &quot;text&quot;
+  ],
+  &quot;transitions&quot;: 0
+ }
+]</div></section>
+<section class="card" id="zone-simulation-monitor"><h2>Simulation Monitor</h2><div class="mono">core: C++ LIF kernel (160-in) · MuJoCo two-joint arm · Phase 0
+Gate A PASS · Gate B PASS
+Gate C PARTIAL · 中位数改善 10.7% CI[3.9, 25.5] · 优于冻结 18/20 · 优于静止 15/20（门槛 16/20，未达）· 成功 22/400 · post 中位数 0.2715 m · 静止基线 0.304 m
+未优于静止基线的种子: [100, 107, 109, 113, 115]</div></section>
+<section class="card" id="zone-experiment-viewer"><h2>Experiment Viewer</h2>
+<div class="mono">Gate C confirmatory: 20 seeds (100–119), held-out, 全自主无专家
+Gate C PARTIAL · 中位数改善 10.7% CI[3.9, 25.5] · 优于冻结 18/20 · 优于静止 15/20（门槛 16/20，未达）· 成功 22/400 · post 中位数 0.2715 m · 静止基线 0.304 m</div>
+<table><tr><th>seed</th><th>pre (m)</th><th>post (m)</th><th>val_best (m)</th><th>success/20</th><th>vs 静止 0.304m</th></tr>
+<tr class=fail><td>100</td><td>0.496</td><td>0.308</td><td>0.287</td><td>1</td><td>未优于静止</td></tr>
+<tr><td>101</td><td>0.416</td><td>0.281</td><td>0.240</td><td>0</td><td>优于静止</td></tr>
+<tr><td>102</td><td>0.728</td><td>0.204</td><td>0.182</td><td>0</td><td>优于静止</td></tr>
+<tr><td>103</td><td>0.744</td><td>0.247</td><td>0.208</td><td>2</td><td>优于静止</td></tr>
+<tr><td>104</td><td>0.500</td><td>0.282</td><td>0.230</td><td>0</td><td>优于静止</td></tr>
+<tr><td>105</td><td>0.480</td><td>0.204</td><td>0.218</td><td>1</td><td>优于静止</td></tr>
+<tr><td>106</td><td>0.811</td><td>0.238</td><td>0.208</td><td>0</td><td>优于静止</td></tr>
+<tr class=fail><td>107</td><td>0.341</td><td>0.305</td><td>0.267</td><td>3</td><td>未优于静止</td></tr>
+<tr><td>108</td><td>0.254</td><td>0.215</td><td>0.210</td><td>1</td><td>优于静止</td></tr>
+<tr class=fail><td>109</td><td>0.447</td><td>0.315</td><td>0.156</td><td>4</td><td>未优于静止</td></tr>
+<tr><td>110</td><td>0.268</td><td>0.300</td><td>0.190</td><td>0</td><td>优于静止</td></tr>
+<tr><td>111</td><td>0.205</td><td>0.193</td><td>0.141</td><td>4</td><td>优于静止</td></tr>
+<tr><td>112</td><td>0.236</td><td>0.246</td><td>0.229</td><td>0</td><td>优于静止</td></tr>
+<tr class=fail><td>113</td><td>0.637</td><td>0.355</td><td>0.319</td><td>0</td><td>未优于静止</td></tr>
+<tr><td>114</td><td>0.635</td><td>0.207</td><td>0.159</td><td>1</td><td>优于静止</td></tr>
+<tr class=fail><td>115</td><td>0.392</td><td>0.308</td><td>0.279</td><td>0</td><td>未优于静止</td></tr>
+<tr><td>116</td><td>0.606</td><td>0.272</td><td>0.225</td><td>1</td><td>优于静止</td></tr>
+<tr><td>117</td><td>0.466</td><td>0.197</td><td>0.198</td><td>0</td><td>优于静止</td></tr>
+<tr><td>118</td><td>0.412</td><td>0.284</td><td>0.221</td><td>2</td><td>优于静止</td></tr>
+<tr><td>119</td><td>0.585</td><td>0.271</td><td>0.235</td><td>2</td><td>优于静止</td></tr></table></section>
+</div></body></html>
