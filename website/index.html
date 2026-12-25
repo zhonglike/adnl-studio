@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADNL — 人工发育神经生命系统</title>
+<meta name="description" content="ADNL (Artificial Developmental Neural Life System) 人工发育神经生命系统架构与 ADNL Studio 开发平台。作者 zhonglike。">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#fff;color:#111;line-height:1.7}
+a{color:#111}header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e5e5;z-index:10}
+.nav{max-width:1080px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;letter-spacing:.14em}.nav nav a{margin-left:22px;text-decoration:none;color:#444;font-size:14px}.nav nav a:hover{color:#000}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+.hero{padding:84px 0 56px;border-bottom:1px solid #111}
+.hero .kicker{letter-spacing:.3em;font-size:12px;color:#777}
+.hero h1{font-size:56px;margin:10px 0 4px;letter-spacing:.02em}
+.hero .full{font-size:19px;color:#333}.hero .sub{color:#555;max-width:720px;margin-top:18px}
+.btns{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border:1px solid #111;text-decoration:none;font-size:14px;background:#111;color:#fff}
+.btn.ghost{background:#fff;color:#111}.btn:hover{opacity:.82}
+section{padding:52px 0;border-bottom:1px solid #e5e5e5}
+h2{font-size:26px;margin:0 0 8px}.lead{color:#555;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.card{border:1px solid #e0e0e0;padding:20px}.card h3{margin:0 0 8px;font-size:16px}.card p{margin:0;color:#555;font-size:14px}
+.paper{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 4px;border-bottom:1px solid #eee}
+.paper .t{font-size:15px}.paper .meta{color:#888;font-size:12px;white-space:nowrap}
+.paper .acts{display:flex;gap:8px;white-space:nowrap}
+.small{padding:6px 14px;font-size:13px;cursor:pointer;border:1px solid #111;background:#fff}
+.small.dark{background:#111;color:#fff}.small:hover{opacity:.82}
+.viewer{display:none;margin:18px 0 8px;border:1px solid #111}
+.viewer.open{display:block}.viewer .bar{display:flex;justify-content:space-between;align-items:center;background:#111;color:#fff;padding:8px 14px;font-size:13px}
+.viewer .bar button{background:none;border:1px solid #fff;color:#fff;padding:3px 12px;cursor:pointer}
+.viewer iframe{width:100%;height:78vh;border:0;display:block;background:#f4f4f4}
+footer{padding:36px 0 48px;color:#777;font-size:13px}
+.tag{display:inline-block;border:1px solid #111;padding:1px 10px;font-size:12px;margin-right:8px}
+@media(max-width:640px){.hero h1{font-size:40px}.paper{flex-direction:column;align-items:flex-start}}
+</style></head><body>
+<header><div class="nav"><div class="logo">ADNL</div><nav>
+<a href="#about">架构</a><a href="#studio">Studio</a><a href="#papers">论文</a><a href="#download">下载</a>
+</nav></div></header>
+<div class="wrap">
+<div class="hero">
+<div class="kicker">ARTIFICIAL DEVELOPMENTAL NEURAL LIFE SYSTEM</div>
+<h1>ADNL</h1>
+<div class="full">人工发育神经生命系统</div>
+<p class="sub">ADNL 是一种以独立人工智能个体为核心的系统架构：个体拥有独立身份、记忆、学习与发育过程，
+身体可选、可更换、可脱离；大脑可基于 Transformer / MoE，也可走原生脉冲神经发育路线。
+<b>ADNL Studio</b> 是它的开发平台——创建、构建、训练、观察人工智能个体。</p>
+<div class="btns">
+<span class="btn" aria-disabled="true">ADNL Studio 下载即将开放</span>
+<a class="btn ghost" href="#papers">查看论文</a>
+</div>
+<p style="color:#888;font-size:13px;margin-top:22px">作者：zhonglike</p>
+</div>
+
+<section id="about">
+<h2>架构</h2>
+<p class="lead">ADNL 不是某一种神经网络，而是一套规定人工智能个体如何构成、运行、学习、发育、
+维持身份与处理具身变化的架构。能力来源严格分账：基座能力、人工设计、个体学习、个体发育，不混报。</p>
+<div class="grid">
+<div class="card"><h3>Independent AI Entity</h3><p>独立人工智能个体为第一创建对象。Model / Entity / Instance / Version 四对象分离，暂停、迁移、换身体不重置身份，分支产生新个体并保留谱系。</p></div>
+<div class="card"><h3>双向具身转换</h3><p>具身是可动态添加、移除、切换的系统配置。五步转换协议（快照→兼容分析→状态映射→验证→提交/回滚），状态四级保留分类，失败精确回滚。</p></div>
+<div class="card"><h3>三条大脑路线</h3><p>Transformer / MoE（导入已有模型继续研发或架构蓝本从头构建）与原生 SNN 发育路线并存于同一 Entity 框架，增量能力单独记账。</p></div>
+<div class="card"><h3>AI Creator</h3><p>AI 辅助设计完整个体方案：大脑、身体、感官、记忆、学习、训练计划。方案经审核以 Command 序列进入 Core，可 diff、可版本化、可回滚。</p></div>
+<div class="card"><h3>记忆 · 学习 · 发育</h3><p>工作/情景/语义/程序性/身体记忆分层，来源追踪；在线学习、发育、巩固、进化四种变化分开记账。</p></div>
+<div class="card"><h3>证据纪律</h3><p>实验预注册、确认性种子隔离、对照组齐全。不无证据宣称意识或真实情感；未过门的功能如实标注 PARTIAL / NOT VERIFIED。</p></div>
+</div>
+</section>
+
+<section id="studio">
+<h2>ADNL Studio</h2>
+<p class="lead">开发平台：Phase 1 只读观察器（Project / Entity / Neural / Body / Simulation Monitor /
+Experiment 六区快照）、Command Gateway（命令白名单、schema 校验、事件日志、读写分离）、
+Entity 与具身转换原型、Phase 0 无头最小闭环（C++ 神经内核 + MuJoCo 两关节臂）。</p>
+<p class="lead">当前状态如实标注：Gate A / Gate B PASS；Gate C <b>PARTIAL</b>——20 个独立确认种子中位数改善 10.7%
+（95% CI [3.9%, 25.5%]），优于冻结对照 18/20，优于静止基线 15/20（冻结门槛 16/20，差一票），
+总成功 22/400。学习效应有证据，稳定性未过门，不包装成通过。</p>
+<div class="btns"><span class="btn" aria-disabled="true">下载即将开放</span></div>
+</section>
+
+<section id="papers">
+<h2>论文</h2>
+<p class="lead">整论文（中英双版）、英文 16 篇、中文专业译版 16 篇、中文通俗版上下篇，首次编辑均为 2026年12月18日。点击「在线查看」在网页内打开 PDF，
+也可直接下载。Word 版在论文全集包内。</p>
+
+<div class="viewer" id="viewer">
+  <div class="bar"><span id="viewer-title"></span><span><a id="viewer-dl" href="#" download style="color:#fff;margin-right:14px">下载 PDF</a><button onclick="closeViewer()">关闭</button></span></div>
+  <iframe id="viewer-frame" title="PDF 查看器"></iframe>
+</div>
+<h3 style="margin-top:34px">整论文</h3>
+<div class="paper"><div><div class="t">ADNL：人工发育神经生命系统架构（整论文 v0.4）</div><div class="meta">PDF · 77 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/ADNL-paper-v0.4.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/ADNL-paper-v0.4.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">ADNL: The Architecture of the Artificial Developmental Neural Life System (Full Paper v0.4, English)</div><div class="meta">PDF · 77 KB · zhonglike · First edited Dec 18, 2026</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/ADNL-paper-v0.4-en.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/ADNL-paper-v0.4-en.pdf" download>下载</a></div></div>
+<h3 style="margin-top:34px">中文通俗版</h3>
+<div class="paper"><div><div class="t">不是造一个更聪明的软件，而是养一个能长大的 AI 个体 ——ADNL 通俗版论文（上篇）：它是什么，为什么要做，个体与身体</div><div class="meta">PDF · 25 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/zh/%E4%B8%8D%E6%98%AF%E9%80%A0%E4%B8%80%E4%B8%AA%E6%9B%B4%E8%81%AA%E6%98%8E%E7%9A%84%E8%BD%AF%E4%BB%B6%EF%BC%8C%E8%80%8C%E6%98%AF%E5%85%BB%E4%B8%80%E4%B8%AA%E8%83%BD%E9%95%BF%E5%A4%A7%E7%9A%84%20AI%20%E4%B8%AA%E4%BD%93%20%E2%80%94%E2%80%94ADNL%20%E9%80%9A%E4%BF%97%E7%89%88%E8%AE%BA%E6%96%87%EF%BC%88%E4%B8%8A%E7%AF%87%EF%BC%89%EF%BC%9A%E5%AE%83%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E5%81%9A%EF%BC%8C%E4%B8%AA%E4%BD%93%E4%B8%8E%E8%BA%AB%E4%BD%93.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/zh/%E4%B8%8D%E6%98%AF%E9%80%A0%E4%B8%80%E4%B8%AA%E6%9B%B4%E8%81%AA%E6%98%8E%E7%9A%84%E8%BD%AF%E4%BB%B6%EF%BC%8C%E8%80%8C%E6%98%AF%E5%85%BB%E4%B8%80%E4%B8%AA%E8%83%BD%E9%95%BF%E5%A4%A7%E7%9A%84%20AI%20%E4%B8%AA%E4%BD%93%20%E2%80%94%E2%80%94ADNL%20%E9%80%9A%E4%BF%97%E7%89%88%E8%AE%BA%E6%96%87%EF%BC%88%E4%B8%8A%E7%AF%87%EF%BC%89%EF%BC%9A%E5%AE%83%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E5%81%9A%EF%BC%8C%E4%B8%AA%E4%BD%93%E4%B8%8E%E8%BA%AB%E4%BD%93.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">学会了没有，要拿证据说话 ——ADNL 通俗版论文（下篇）：它怎么学，怎么验证，现在到哪一步</div><div class="meta">PDF · 24 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/zh/%E5%AD%A6%E4%BC%9A%E4%BA%86%E6%B2%A1%E6%9C%89%EF%BC%8C%E8%A6%81%E6%8B%BF%E8%AF%81%E6%8D%AE%E8%AF%B4%E8%AF%9D%20%E2%80%94%E2%80%94ADNL%20%E9%80%9A%E4%BF%97%E7%89%88%E8%AE%BA%E6%96%87%EF%BC%88%E4%B8%8B%E7%AF%87%EF%BC%89%EF%BC%9A%E5%AE%83%E6%80%8E%E4%B9%88%E5%AD%A6%EF%BC%8C%E6%80%8E%E4%B9%88%E9%AA%8C%E8%AF%81%EF%BC%8C%E7%8E%B0%E5%9C%A8%E5%88%B0%E5%93%AA%E4%B8%80%E6%AD%A5.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/zh/%E5%AD%A6%E4%BC%9A%E4%BA%86%E6%B2%A1%E6%9C%89%EF%BC%8C%E8%A6%81%E6%8B%BF%E8%AF%81%E6%8D%AE%E8%AF%B4%E8%AF%9D%20%E2%80%94%E2%80%94ADNL%20%E9%80%9A%E4%BF%97%E7%89%88%E8%AE%BA%E6%96%87%EF%BC%88%E4%B8%8B%E7%AF%87%EF%BC%89%EF%BC%9A%E5%AE%83%E6%80%8E%E4%B9%88%E5%AD%A6%EF%BC%8C%E6%80%8E%E4%B9%88%E9%AA%8C%E8%AF%81%EF%BC%8C%E7%8E%B0%E5%9C%A8%E5%88%B0%E5%93%AA%E4%B8%80%E6%AD%A5.pdf" download>下载</a></div></div>
+<h3 style="margin-top:34px">中文专业版（16 篇）</h3>
+<div class="paper"><div><div class="t">人工发育神经生命系统ADNL的架构定义与动机</div><div class="meta">PDF · 28 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/zh/%E4%BA%BA%E5%B7%A5%E5%8F%91%E8%82%B2%E7%A5%9E%E7%BB%8F%E7%94%9F%E5%91%BD%E7%B3%BB%E7%BB%9FADNL%E7%9A%84%E6%9E%B6%E6%9E%84%E5%AE%9A%E4%B9%89%E4%B8%8E%E5%8A%A8%E6%9C%BA.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/zh/%E4%BA%BA%E5%B7%A5%E5%8F%91%E8%82%B2%E7%A5%9E%E7%BB%8F%E7%94%9F%E5%91%BD%E7%B3%BB%E7%BB%9FADNL%E7%9A%84%E6%9E%B6%E6%9E%84%E5%AE%9A%E4%B9%89%E4%B8%8E%E5%8A%A8%E6%9C%BA.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">ADNL核心对象模型 模型、个体、实例与版本</div><div class="meta">PDF · 25 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/zh/ADNL%E6%A0%B8%E5%BF%83%E5%AF%B9%E8%B1%A1%E6%A8%A1%E5%9E%8B%20%E6%A8%A1%E5%9E%8B%E3%80%81%E4%B8%AA%E4%BD%93%E3%80%81%E5%AE%9E%E4%BE%8B%E4%B8%8E%E7%89%88%E6%9C%AC.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/zh/ADNL%E6%A0%B8%E5%BF%83%E5%AF%B9%E8%B1%A1%E6%A8%A1%E5%9E%8B%20%E6%A8%A1%E5%9E%8B%E3%80%81%E4%B8%AA%E4%BD%93%E3%80%81%E5%AE%9E%E4%BE%8B%E4%B8%8E%E7%89%88%E6%9C%AC.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">ADNL与大脑路线 Transformer、混合专家与脉冲发育系统</div><div class="meta">PDF · 24 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/zh/ADNL%E4%B8%8E%E5%A4%A7%E8%84%91%E8%B7%AF%E7%BA%BF%20Transformer%E3%80%81%E6%B7%B7%E5%90%88%E4%B8%93%E5%AE%B6%E4%B8%8E%E8%84%89%E5%86%B2%E5%8F%91%E8%82%B2%E7%B3%BB%E7%BB%9F.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/zh/ADNL%E4%B8%8E%E5%A4%A7%E8%84%91%E8%B7%AF%E7%BA%BF%20Transformer%E3%80%81%E6%B7%B7%E5%90%88%E4%B8%93%E5%AE%B6%E4%B8%8E%E8%84%89%E5%86%B2%E5%8F%91%E8%82%B2%E7%B3%BB%E7%BB%9F.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">独立人工智能个体 ADNL中的身份、连续性与具身转换</div><div class="meta">PDF · 23 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/zh/%E7%8B%AC%E7%AB%8B%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%AA%E4%BD%93%20ADNL%E4%B8%AD%E7%9A%84%E8%BA%AB%E4%BB%BD%E3%80%81%E8%BF%9E%E7%BB%AD%E6%80%A7%E4%B8%8E%E5%85%B7%E8%BA%AB%E8%BD%AC%E6%8D%A2.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/zh/%E7%8B%AC%E7%AB%8B%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%AA%E4%BD%93%20ADNL%E4%B8%AD%E7%9A%84%E8%BA%AB%E4%BB%BD%E3%80%81%E8%BF%9E%E7%BB%AD%E6%80%A7%E4%B8%8E%E5%85%B7%E8%BA%AB%E8%BD%AC%E6%8D%A2.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">AI Creator ADNL架构中独立人工智能个体的辅助设计与受治理创建</div><div class="meta">PDF · 27 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/zh/AI%20Creator%20ADNL%E6%9E%B6%E6%9E%84%E4%B8%AD%E7%8B%AC%E7%AB%8B%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%AA%E4%BD%93%E7%9A%84%E8%BE%85%E5%8A%A9%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%8F%97%E6%B2%BB%E7%90%86%E5%88%9B%E5%BB%BA.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/zh/AI%20Creator%20ADNL%E6%9E%B6%E6%9E%84%E4%B8%AD%E7%8B%AC%E7%AB%8B%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%AA%E4%BD%93%E7%9A%84%E8%BE%85%E5%8A%A9%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%8F%97%E6%B2%BB%E7%90%86%E5%88%9B%E5%BB%BA.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">ADNL架构中的记忆、学习与发育 不失身份地改变的持久个体</div><div class="meta">PDF · 26 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/zh/ADNL%E6%9E%B6%E6%9E%84%E4%B8%AD%E7%9A%84%E8%AE%B0%E5%BF%86%E3%80%81%E5%AD%A6%E4%B9%A0%E4%B8%8E%E5%8F%91%E8%82%B2%20%E4%B8%8D%E5%A4%B1%E8%BA%AB%E4%BB%BD%E5%9C%B0%E6%94%B9%E5%8F%98%E7%9A%84%E6%8C%81%E4%B9%85%E4%B8%AA%E4%BD%93.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/zh/ADNL%E6%9E%B6%E6%9E%84%E4%B8%AD%E7%9A%84%E8%AE%B0%E5%BF%86%E3%80%81%E5%AD%A6%E4%B9%A0%E4%B8%8E%E5%8F%91%E8%82%B2%20%E4%B8%8D%E5%A4%B1%E8%BA%AB%E4%BB%BD%E5%9C%B0%E6%94%B9%E5%8F%98%E7%9A%84%E6%8C%81%E4%B9%85%E4%B8%AA%E4%BD%93.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">ADNL中的双向具身转换 不重置个体地更换身体</div><div class="meta">PDF · 24 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/zh/ADNL%E4%B8%AD%E7%9A%84%E5%8F%8C%E5%90%91%E5%85%B7%E8%BA%AB%E8%BD%AC%E6%8D%A2%20%E4%B8%8D%E9%87%8D%E7%BD%AE%E4%B8%AA%E4%BD%93%E5%9C%B0%E6%9B%B4%E6%8D%A2%E8%BA%AB%E4%BD%93.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/zh/ADNL%E4%B8%AD%E7%9A%84%E5%8F%8C%E5%90%91%E5%85%B7%E8%BA%AB%E8%BD%AC%E6%8D%A2%20%E4%B8%8D%E9%87%8D%E7%BD%AE%E4%B8%AA%E4%BD%93%E5%9C%B0%E6%9B%B4%E6%8D%A2%E8%BA%AB%E4%BD%93.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">ADNL中的感官-运动-环境闭环 确定性、可归因控制下的闭环具身</div><div class="meta">PDF · 24 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/zh/ADNL%E4%B8%AD%E7%9A%84%E6%84%9F%E5%AE%98-%E8%BF%90%E5%8A%A8-%E7%8E%AF%E5%A2%83%E9%97%AD%E7%8E%AF%20%E7%A1%AE%E5%AE%9A%E6%80%A7%E3%80%81%E5%8F%AF%E5%BD%92%E5%9B%A0%E6%8E%A7%E5%88%B6%E4%B8%8B%E7%9A%84%E9%97%AD%E7%8E%AF%E5%85%B7%E8%BA%AB.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/zh/ADNL%E4%B8%AD%E7%9A%84%E6%84%9F%E5%AE%98-%E8%BF%90%E5%8A%A8-%E7%8E%AF%E5%A2%83%E9%97%AD%E7%8E%AF%20%E7%A1%AE%E5%AE%9A%E6%80%A7%E3%80%81%E5%8F%AF%E5%BD%92%E5%9B%A0%E6%8E%A7%E5%88%B6%E4%B8%8B%E7%9A%84%E9%97%AD%E7%8E%AF%E5%85%B7%E8%BA%AB.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">人工发育神经生命系统的运行内核与工程架构</div><div class="meta">PDF · 26 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/zh/%E4%BA%BA%E5%B7%A5%E5%8F%91%E8%82%B2%E7%A5%9E%E7%BB%8F%E7%94%9F%E5%91%BD%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%BF%90%E8%A1%8C%E5%86%85%E6%A0%B8%E4%B8%8E%E5%B7%A5%E7%A8%8B%E6%9E%B6%E6%9E%84.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/zh/%E4%BA%BA%E5%B7%A5%E5%8F%91%E8%82%B2%E7%A5%9E%E7%BB%8F%E7%94%9F%E5%91%BD%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%BF%90%E8%A1%8C%E5%86%85%E6%A0%B8%E4%B8%8E%E5%B7%A5%E7%A8%8B%E6%9E%B6%E6%9E%84.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">发育型人工个体的实验验证框架</div><div class="meta">PDF · 24 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/zh/%E5%8F%91%E8%82%B2%E5%9E%8B%E4%BA%BA%E5%B7%A5%E4%B8%AA%E4%BD%93%E7%9A%84%E5%AE%9E%E9%AA%8C%E9%AA%8C%E8%AF%81%E6%A1%86%E6%9E%B6.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/zh/%E5%8F%91%E8%82%B2%E5%9E%8B%E4%BA%BA%E5%B7%A5%E4%B8%AA%E4%BD%93%E7%9A%84%E5%AE%9E%E9%AA%8C%E9%AA%8C%E8%AF%81%E6%A1%86%E6%9E%B6.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">Phase 0与Gate C 发育型感官运动原型的实证结果</div><div class="meta">PDF · 22 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/zh/Phase%200%E4%B8%8EGate%20C%20%E5%8F%91%E8%82%B2%E5%9E%8B%E6%84%9F%E5%AE%98%E8%BF%90%E5%8A%A8%E5%8E%9F%E5%9E%8B%E7%9A%84%E5%AE%9E%E8%AF%81%E7%BB%93%E6%9E%9C.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/zh/Phase%200%E4%B8%8EGate%20C%20%E5%8F%91%E8%82%B2%E5%9E%8B%E6%84%9F%E5%AE%98%E8%BF%90%E5%8A%A8%E5%8E%9F%E5%9E%8B%E7%9A%84%E5%AE%9E%E8%AF%81%E7%BB%93%E6%9E%9C.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">ADNL Studio平台设计 人工发育神经生命系统的开发环境</div><div class="meta">PDF · 27 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/zh/ADNL%20Studio%E5%B9%B3%E5%8F%B0%E8%AE%BE%E8%AE%A1%20%E4%BA%BA%E5%B7%A5%E5%8F%91%E8%82%B2%E7%A5%9E%E7%BB%8F%E7%94%9F%E5%91%BD%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/zh/ADNL%20Studio%E5%B9%B3%E5%8F%B0%E8%AE%BE%E8%AE%A1%20%E4%BA%BA%E5%B7%A5%E5%8F%91%E8%82%B2%E7%A5%9E%E7%BB%8F%E7%94%9F%E5%91%BD%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">ADNL的Transformer与混合专家整合设计</div><div class="meta">PDF · 26 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/zh/ADNL%E7%9A%84Transformer%E4%B8%8E%E6%B7%B7%E5%90%88%E4%B8%93%E5%AE%B6%E6%95%B4%E5%90%88%E8%AE%BE%E8%AE%A1.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/zh/ADNL%E7%9A%84Transformer%E4%B8%8E%E6%B7%B7%E5%90%88%E4%B8%93%E5%AE%B6%E6%95%B4%E5%90%88%E8%AE%BE%E8%AE%A1.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">ADNL的能力归因、局限与路线图</div><div class="meta">PDF · 22 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/zh/ADNL%E7%9A%84%E8%83%BD%E5%8A%9B%E5%BD%92%E5%9B%A0%E3%80%81%E5%B1%80%E9%99%90%E4%B8%8E%E8%B7%AF%E7%BA%BF%E5%9B%BE.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/zh/ADNL%E7%9A%84%E8%83%BD%E5%8A%9B%E5%BD%92%E5%9B%A0%E3%80%81%E5%B1%80%E9%99%90%E4%B8%8E%E8%B7%AF%E7%BA%BF%E5%9B%BE.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">ADNL中发育型人工智能个体的安全、治理与对齐</div><div class="meta">PDF · 22 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/zh/ADNL%E4%B8%AD%E5%8F%91%E8%82%B2%E5%9E%8B%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%AA%E4%BD%93%E7%9A%84%E5%AE%89%E5%85%A8%E3%80%81%E6%B2%BB%E7%90%86%E4%B8%8E%E5%AF%B9%E9%BD%90.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/zh/ADNL%E4%B8%AD%E5%8F%91%E8%82%B2%E5%9E%8B%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%AA%E4%BD%93%E7%9A%84%E5%AE%89%E5%85%A8%E3%80%81%E6%B2%BB%E7%90%86%E4%B8%8E%E5%AF%B9%E9%BD%90.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">ADNL在消费级硬件上的资源预算、规模扩展与部署经济学</div><div class="meta">PDF · 26 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/zh/ADNL%E5%9C%A8%E6%B6%88%E8%B4%B9%E7%BA%A7%E7%A1%AC%E4%BB%B6%E4%B8%8A%E7%9A%84%E8%B5%84%E6%BA%90%E9%A2%84%E7%AE%97%E3%80%81%E8%A7%84%E6%A8%A1%E6%89%A9%E5%B1%95%E4%B8%8E%E9%83%A8%E7%BD%B2%E7%BB%8F%E6%B5%8E%E5%AD%A6.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/zh/ADNL%E5%9C%A8%E6%B6%88%E8%B4%B9%E7%BA%A7%E7%A1%AC%E4%BB%B6%E4%B8%8A%E7%9A%84%E8%B5%84%E6%BA%90%E9%A2%84%E7%AE%97%E3%80%81%E8%A7%84%E6%A8%A1%E6%89%A9%E5%B1%95%E4%B8%8E%E9%83%A8%E7%BD%B2%E7%BB%8F%E6%B5%8E%E5%AD%A6.pdf" download>下载</a></div></div>
+<h3 style="margin-top:34px">English (16 papers)</h3>
+<div class="paper"><div><div class="t">ADNL Architecture Definition and Motivation for an Artificial Developmental Neural Life System</div><div class="meta">PDF · 29 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/en/ADNL%20Architecture%20Definition%20and%20Motivation%20for%20an%20Artificial%20Developmental%20Neural%20Life%20System.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/en/ADNL%20Architecture%20Definition%20and%20Motivation%20for%20an%20Artificial%20Developmental%20Neural%20Life%20System.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">The ADNL Core Object Model Model, Entity, Instance, and Version</div><div class="meta">PDF · 25 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/en/The%20ADNL%20Core%20Object%20Model%20Model%2C%20Entity%2C%20Instance%2C%20and%20Version.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/en/The%20ADNL%20Core%20Object%20Model%20Model%2C%20Entity%2C%20Instance%2C%20and%20Version.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">ADNL and Brain Routes Transformer, Mixture-of-Experts, and Spiking Developmental Systems</div><div class="meta">PDF · 25 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/en/ADNL%20and%20Brain%20Routes%20Transformer%2C%20Mixture-of-Experts%2C%20and%20Spiking%20Developmental%20Systems.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/en/ADNL%20and%20Brain%20Routes%20Transformer%2C%20Mixture-of-Experts%2C%20and%20Spiking%20Developmental%20Systems.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">The Independent AI Entity Identity, Continuity, and Embodiment Transition in ADNL</div><div class="meta">PDF · 25 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/en/The%20Independent%20AI%20Entity%20Identity%2C%20Continuity%2C%20and%20Embodiment%20Transition%20in%20ADNL.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/en/The%20Independent%20AI%20Entity%20Identity%2C%20Continuity%2C%20and%20Embodiment%20Transition%20in%20ADNL.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">AI Creator Assisted Design and Governed Creation of Independent AI Entities in the ADNL Architecture</div><div class="meta">PDF · 27 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/en/AI%20Creator%20Assisted%20Design%20and%20Governed%20Creation%20of%20Independent%20AI%20Entities%20in%20the%20ADNL%20Architecture.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/en/AI%20Creator%20Assisted%20Design%20and%20Governed%20Creation%20of%20Independent%20AI%20Entities%20in%20the%20ADNL%20Architecture.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">Memory, Learning, and Development in the ADNL Architecture Persistent Individuals That Change Without Losing Identity</div><div class="meta">PDF · 27 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/en/Memory%2C%20Learning%2C%20and%20Development%20in%20the%20ADNL%20Architecture%20Persistent%20Individuals%20That%20Change%20Without%20Losing%20Identity.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/en/Memory%2C%20Learning%2C%20and%20Development%20in%20the%20ADNL%20Architecture%20Persistent%20Individuals%20That%20Change%20Without%20Losing%20Identity.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">Bidirectional Embodiment Transition in ADNL Changing the Body Without Resetting the Individual</div><div class="meta">PDF · 26 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/en/Bidirectional%20Embodiment%20Transition%20in%20ADNL%20Changing%20the%20Body%20Without%20Resetting%20the%20Individual.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/en/Bidirectional%20Embodiment%20Transition%20in%20ADNL%20Changing%20the%20Body%20Without%20Resetting%20the%20Individual.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">The Sensory-Motor-Environment Loop in ADNL Closed-Loop Embodiment Under Deterministic, Attributable Control</div><div class="meta">PDF · 25 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/en/The%20Sensory-Motor-Environment%20Loop%20in%20ADNL%20Closed-Loop%20Embodiment%20Under%20Deterministic%2C%20Attributable%20Control.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/en/The%20Sensory-Motor-Environment%20Loop%20in%20ADNL%20Closed-Loop%20Embodiment%20Under%20Deterministic%2C%20Attributable%20Control.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">Runtime Kernel and Engineering Architecture of the Artificial Developmental Neural Life System</div><div class="meta">PDF · 27 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/en/Runtime%20Kernel%20and%20Engineering%20Architecture%20of%20the%20Artificial%20Developmental%20Neural%20Life%20System.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/en/Runtime%20Kernel%20and%20Engineering%20Architecture%20of%20the%20Artificial%20Developmental%20Neural%20Life%20System.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">An Experiment Validation Framework for Developmental Artificial Individuals</div><div class="meta">PDF · 25 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/en/An%20Experiment%20Validation%20Framework%20for%20Developmental%20Artificial%20Individuals.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/en/An%20Experiment%20Validation%20Framework%20for%20Developmental%20Artificial%20Individuals.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">Phase 0 and Gate C Empirical Results from a Developmental Sensorimotor Prototype</div><div class="meta">PDF · 22 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/en/Phase%200%20and%20Gate%20C%20Empirical%20Results%20from%20a%20Developmental%20Sensorimotor%20Prototype.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/en/Phase%200%20and%20Gate%20C%20Empirical%20Results%20from%20a%20Developmental%20Sensorimotor%20Prototype.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">ADNL Studio Platform Design A Development Environment for Artificial Developmental Neural Life Systems</div><div class="meta">PDF · 28 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/en/ADNL%20Studio%20Platform%20Design%20A%20Development%20Environment%20for%20Artificial%20Developmental%20Neural%20Life%20Systems.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/en/ADNL%20Studio%20Platform%20Design%20A%20Development%20Environment%20for%20Artificial%20Developmental%20Neural%20Life%20Systems.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">Transformer and Mixture-of-Experts Integration Design for ADNL</div><div class="meta">PDF · 26 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/en/Transformer%20and%20Mixture-of-Experts%20Integration%20Design%20for%20ADNL.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/en/Transformer%20and%20Mixture-of-Experts%20Integration%20Design%20for%20ADNL.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">Capability Attribution, Limits, and Roadmap for ADNL</div><div class="meta">PDF · 23 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/en/Capability%20Attribution%2C%20Limits%2C%20and%20Roadmap%20for%20ADNL.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/en/Capability%20Attribution%2C%20Limits%2C%20and%20Roadmap%20for%20ADNL.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">Safety, Governance, and Alignment of Developmental AI Entities in ADNL</div><div class="meta">PDF · 23 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/en/Safety%2C%20Governance%2C%20and%20Alignment%20of%20Developmental%20AI%20Entities%20in%20ADNL.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/en/Safety%2C%20Governance%2C%20and%20Alignment%20of%20Developmental%20AI%20Entities%20in%20ADNL.pdf" download>下载</a></div></div>
+<div class="paper"><div><div class="t">Resource Budgets, Scaling, and Deployment Economics on Consumer Hardware for ADNL</div><div class="meta">PDF · 27 KB · zhonglike · 首次编辑 2026-12-18</div></div>
+<div class="acts"><button class="small dark" onclick="viewPaper('papers/en/Resource%20Budgets%2C%20Scaling%2C%20and%20Deployment%20Economics%20on%20Consumer%20Hardware%20for%20ADNL.pdf',this.closest('.paper').querySelector('.t').textContent)">在线查看</button>
+<a class="small" style="text-decoration:none" href="papers/en/Resource%20Budgets%2C%20Scaling%2C%20and%20Deployment%20Economics%20on%20Consumer%20Hardware%20for%20ADNL.pdf" download>下载</a></div></div>
+</section>
+
+<section id="download">
+<h2>下载</h2>
+<div class="grid">
+<div class="card"><h3>ADNL Studio</h3><p>观察器、Command Gateway、Entity/具身转换原型、Phase 0 内核与实验、架构文档。</p>
+<div class="btns"><span class="btn" aria-disabled="true">下载即将开放</span></div></div>
+<div class="card"><h3>论文全集</h3><p>英文 16 + 中文译 16 + 通俗 2，每篇 PDF + Word，含整论文 v0.4 与论文目录。</p>
+<div class="btns"><a class="btn" href="downloads/ADNL-papers-full.zip" download>下载（2.7 MB）</a></div></div>
+</div>
+</section>
+
+<footer>ADNL — Artificial Developmental Neural Life System · 人工发育神经生命系统<br>
+作者：zhonglike · ADNL 是架构，ADNL Studio 是开发平台。</footer>
+</div>
+<script>
+function viewPaper(url,title){
+  var v=document.getElementById('viewer');
+  document.getElementById('viewer-title').textContent=title;
+  document.getElementById('viewer-frame').src=url;
+  document.getElementById('viewer-dl').href=url;
+  v.classList.add('open');
+  v.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeViewer(){
+  var v=document.getElementById('viewer');
+  document.getElementById('viewer-frame').src='about:blank';
+  v.classList.remove('open');
+}
+</script>
+</body></html>
