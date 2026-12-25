@@ -1,0 +1,27 @@
+# 个体检查点/记忆/身份——永不入库
+*.npz
+*.adnlbin
+*.adnlbin.gz
+*.part*
+main_checkpoint*
+main_individual_state*
+*checkpoint*.bin
+identity.json
+episodic_memory*
+# 模型权重
+*.safetensors
+*.gguf
+merged05/
+adapter/
+adapter05/
+mac-package/
+# 环境与构建
+.venv/
+__pycache__/
+*.pyc
+build/
+*.so
+*.o
+# 结果数据与日志
+*.log
+STATUS.md
