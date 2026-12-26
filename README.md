@@ -1,6 +1,6 @@
-# ADNL / ADNL Studio
+<p align="center"><img src="assets/adnl-icon.png" alt="ADNL icon" width="160"></p>
 
-[![No Claude](https://raw.githubusercontent.com/CyberJoy1995/no-claude/main/badge.svg)](https://github.com/CyberJoy1995/no-claude) [![No Claude](https://noclaude.spacepixel.cn/badge/s/3.svg)](https://noclaude.spacepixel.cn/s/3) · [拒绝 Anthropic 训练声明](https://github.com/CyberJoy1995/no-claude/blob/v0.1.0-preview.1/NO-CLAUDE.md)
+# ADNL / ADNL Studio
 
 **ADNL = Artificial Developmental Neural Life System（人工发育神经生命系统）** —— 一套架构。
 **ADNL Studio** —— 该架构的开发平台，用于创建、构建、训练和观察 AI 个体。
