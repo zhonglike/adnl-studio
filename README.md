@@ -1,5 +1,3 @@
-<p align="center"><img src="assets/adnl-icon.png" alt="ADNL icon" width="160"></p>
-
 # ADNL / ADNL Studio
 
 **ADNL = Artificial Developmental Neural Life System（人工发育神经生命系统）** —— 一套架构。
